@@ -27,10 +27,11 @@ jobs:
           sed -n '/^<script>$/,/^<\/script>$/p' index.html | sed '1d;$d' > /tmp/app.js
           test -s /tmp/app.js
           node --check /tmp/app.js
+          node --check sw.js
       - name: Assemble site
         run: |
           mkdir _site
-          cp index.html _site/
+          cp -r index.html sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png assets _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
